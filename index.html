@@ -198,4 +198,14 @@ let t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}
 document.getElementById('visits').textContent=cur.toLocaleString()},30);
 });
 </script>
+<script>
+(function(){
+let s=sessionStorage.getItem("sid");
+if(!s){s=Math.random().toString(36).slice(2)+Date.now();sessionStorage.setItem("sid",s);}
+fetch("https://kzaubddmqykblckfpbwj.supabase.co/functions/v1/rapid-responder",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({type:"pageview",path:location.pathname,referrer:document.referrer,session_id:s,metadata:{title:document.title,w:innerWidth}})
+}).catch(()=>{});
+})();
+</script>
 </body></html>
