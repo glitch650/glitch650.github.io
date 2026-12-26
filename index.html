@@ -183,4 +183,13 @@ document.addEventListener('click',function(e){var el=e.target.closest('a,button'
 })();
 </script>
 
+<p>Visitors: <span id="visits">...</span></p>
+
+<script>
+fetch('https://api.counterapi.dev/v1/glitch650/website/up')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('visits').textContent = data.count;
+  });
+</script>
 </body></html>
