@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.supabase.co; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://api.counterapi.dev https://*.supabase.co https://*.github.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"><meta http-equiv="X-Content-Type-Options" content="nosniff"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.supabase.co; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://abacus.jasoncameron.dev https://*.supabase.co https://*.github.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"><meta http-equiv="X-Content-Type-Options" content="nosniff"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLITCH650 — Digital Experiences That Define Brands</title>
 <meta name="description" content="GLITCH650 is a premium digital studio. We design and develop exceptional digital experiences that help ambitious businesses build credibility, attract customers and grow.">
 <meta property="og:title" content="GLITCH650 — Digital Experiences That Define Brands">
@@ -190,10 +190,10 @@ document.addEventListener('click',function(e){var el=e.target.closest('a,button'
 <span id="visits" style="font-size:18px;font-weight:800;color:#fff;letter-spacing:1px">...</span>
 </div></div>
 <script>
-fetch('https://api.counterapi.dev/v1/glitch650/website/up')
+fetch('https://abacus.jasoncameron.dev/hit/glitch650/website')
 .then(res=>res.json())
 .then(data=>{
-let end=data.count,cur=0,step=Math.max(1,Math.ceil(end/40));
+let end=data.value,cur=0,step=Math.max(1,Math.ceil(end/40));
 let t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}
 document.getElementById('visits').textContent=cur.toLocaleString()},30);
 });
