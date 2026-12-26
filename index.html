@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.supabase.co; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.github.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"><meta http-equiv="X-Content-Type-Options" content="nosniff"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.supabase.co; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https://api.counterapi.dev https://*.supabase.co https://*.github.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"><meta http-equiv="X-Content-Type-Options" content="nosniff"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLITCH650 — Digital Experiences That Define Brands</title>
 <meta name="description" content="GLITCH650 is a premium digital studio. We design and develop exceptional digital experiences that help ambitious businesses build credibility, attract customers and grow.">
 <meta property="og:title" content="GLITCH650 — Digital Experiences That Define Brands">
@@ -183,13 +183,19 @@ document.addEventListener('click',function(e){var el=e.target.closest('a,button'
 })();
 </script>
 
-<p>Visitors: <span id="visits">...</span></p>
-
+<div style="display:flex;justify-content:center;padding:18px 16px 28px;background:#000">
+<div style="display:flex;align-items:center;gap:12px;padding:11px 20px;border:1px solid rgba(212,175,55,.55);border-radius:999px;background:linear-gradient(145deg,#1a1608,#050505);box-shadow:0 0 22px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,215,0,.25)">
+<span style="width:8px;height:8px;border-radius:50%;background:#d4af37;box-shadow:0 0 10px #d4af37"></span>
+<span style="font-size:11px;letter-spacing:3px;color:#c9a227;font-weight:700">👁 TOTAL VISITORS</span>
+<span id="visits" style="font-size:18px;font-weight:800;color:#fff;letter-spacing:1px">...</span>
+</div></div>
 <script>
 fetch('https://api.counterapi.dev/v1/glitch650/website/up')
-  .then(res => res.json())
-  .then(data => {
-    document.getElementById('visits').textContent = data.count;
-  });
+.then(res=>res.json())
+.then(data=>{
+let end=data.count,cur=0,step=Math.max(1,Math.ceil(end/40));
+let t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}
+document.getElementById('visits').textContent=cur.toLocaleString()},30);
+});
 </script>
 </body></html>
